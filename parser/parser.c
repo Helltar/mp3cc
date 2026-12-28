@@ -6174,7 +6174,7 @@ variable_value:
 				/* get an element from the record */
 				if (current_token == DOT)
 				{
-					char record_name[5];
+					char record_name[15];
 					char field_descriptor[128];
 					int fieldref_index;
 

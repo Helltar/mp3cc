@@ -596,8 +596,9 @@ void read_library_file(FILE* library_file, unit* library_unit)
 
 		case 1: /* Utf8 */
 			constant_pool[i].data_len = read_short_int(library_file);
-			constant_pool[i].data = mem_alloc(sizeof(char) * constant_pool[i].data_len);
+			constant_pool[i].data = mem_alloc(sizeof(char) * (constant_pool[i].data_len + 1));
 			fread(constant_pool[i].data, 1, constant_pool[i].data_len, library_file);
+			constant_pool[i].data[constant_pool[i].data_len] = '\0'; // a Utf8 entry holds no terminating zero
 			break;
 
 		default:
@@ -791,7 +792,7 @@ void read_library_file(FILE* library_file, unit* library_unit)
 			method_name = string_create();
 			method_name->length = constant_pool[method_name_index].data_len;
 			method_name->cstr = malloc(method_name->length + 1);
-			strcpy(method_name->cstr, constant_pool[method_name_index].data);
+			memcpy(method_name->cstr, constant_pool[method_name_index].data, method_name->length);
 			method_name->cstr[method_name->length] = '\0';
 			name_table_insert(library_unit->names, method_name, method);
 		}

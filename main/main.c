@@ -367,7 +367,6 @@ int main(int argc, char **argv)
                 sprintf(msgstr,"Compiling \'%s\'...\n", source_file_name);
             }
 			compileMSG();
-			strcpy(output_path, output_directory);
 			parser_start();
 
 			fclose(yyin);
